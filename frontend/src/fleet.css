@@ -1,0 +1,13 @@
+.inspect-fleet,.fleet button{background:#10293b;color:#dcf7ff;border:1px solid #345769;border-radius:6px;font-size:13px;padding:10px 14px;font-weight:650}
+.inspect-fleet{flex-shrink:0;white-space:nowrap;color:#82f0ff;border-color:#3ebcd0}
+.fleet{width:min(810px,95vw);max-width:none;max-height:95dvh;padding:0;background:#071726;color:#ebfaff;border:1px solid #39697e;border-radius:16px;box-shadow:0 20px 80px #0009}
+.fleet::backdrop{background:#010912d9}
+.fleet-header,.fleet-options{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 22px}
+.fleet-header h2{font-size:clamp(21px,4vw,30px);margin:4px 0 0}
+.fleet small{font:12px monospace;letter-spacing:.05em;color:#9bc0ce}
+.fleet-options{padding-top:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.fleet button:hover,.inspect-fleet:hover{border-color:white}
+.fleet-stage{height:min(50dvh,440px,82vw);background:radial-gradient(ellipse,#25485a55,#071624 76%),linear-gradient(#36687d38 1px,transparent 1px) center/36px 36px,linear-gradient(90deg,#36687d38 1px,transparent 1px) center/36px 36px,#10283d}
+.fleet-caption{display:grid;gap:6px;padding:16px 22px 22px;font-size:14px}
+.fleet-caption strong{font-size:18px}
+@media(max-width:620px){.fleet-options{grid-template-columns:1fr 1fr}.fleet-options button{padding:10px 4px}.fleet small{font-size:10px}}

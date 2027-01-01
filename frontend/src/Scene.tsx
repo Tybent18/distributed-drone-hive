@@ -3,7 +3,8 @@ import {OrbitControls,Line,Html,Sparkles} from '@react-three/drei';
 import {useMemo} from 'react';
 import * as THREE from 'three';
 import {hives,eggs,hivesById,eggsById,activeEggs,bridge,type State,type Hive} from './model';
-import {BeeDrone,HiveStructure,EggPod} from './Models';
+import {BeeDrone} from './BeeDrone';
+import {HiveStructure,EggPod} from './Models';
 const palette:Record<string,string>={A:'#ffce69',B:'#4de7ef',C:'#4de9a7'};
 function Terrain(){
  const ground=useMemo(()=>{const g=new THREE.PlaneGeometry(43,38,60,60);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,Math.sin(x*.6)*Math.cos(z*.48)*.15-.16)}g.computeVertexNormals();return g},[]);
@@ -24,11 +25,11 @@ function Node({n,s,selected,choose}:{n:Hive;s:State;selected:boolean;choose:(v:s
  {selected&&<mesh position={[0,.025,0]} rotation={[-Math.PI/2,0,0]}>
    <ringGeometry args={[1.55,1.62,48]}/><meshBasicMaterial color="#ffffff" side={THREE.DoubleSide}/>
  </mesh>}
- {n.level>0&&Array.from({length:n.level===1?3:2},(_,i)=>{
-  const a=i*Math.PI*2/(n.level===1?3:2);
+ {n.level>0&&Array.from({length:3},(_,i)=>{
+  const a=i*Math.PI*2/3;
   return <BeeDrone key={i} x={Math.cos(a)*2.05} z={Math.sin(a)*2.05}
-    index={i+n.level*7} kind={n.level===1&&i===0?'queen':i===1?'handler':'worker'}
-    scale={n.level===1&&i===0?.77:.67} />;
+    index={i+n.level*7} kind={n.level===1&&i===0?'queen':i===1?'handler':i===0?'retriever':'worker'}
+    scale={n.level===1&&i===0?.67:.54} />;
  })}
  <Html position={[0,2.05,0]} center distanceFactor={15} style={{pointerEvents:'none'}}><div className={'object-label '+(physical?'danger':'')}><b>{n.id}</b><span>{physical?'FAILED':fault==='communications'?'LINK ANOMALY':n.level===0?'ENERGY ROOT':n.level===1?'QUEEN HIVE':'FORWARD NEST'}</span></div></Html>
  </group>

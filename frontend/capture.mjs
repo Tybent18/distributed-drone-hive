@@ -30,6 +30,19 @@ try {
     });
    }
   }
+  if(id==='overview'){
+   await page.getByRole('button',{name:'Inspect drones'}).click();
+   const dialog=page.getByRole('dialog');
+   for(const [role,file] of [['Queen','queen'],['Relay Handler','relay'],['Retriever','retriever'],['Worker','worker']]){
+    await dialog.getByRole('button',{name:role,exact:true}).click();
+    await dialog.getByRole('heading',{name:role,exact:true}).waitFor();
+    await dialog.locator('canvas').waitFor();
+    await page.waitForTimeout(700);
+    await dialog.screenshot({path:'../assets/readme/colony-drone-'+file+'.png'});
+   }
+   await page.keyboard.press('Escape');
+   await dialog.waitFor({state:'hidden'});
+  }
   console.log('Captured six DISTINCT interactive event frames:',id);
   await page.close();
  }
