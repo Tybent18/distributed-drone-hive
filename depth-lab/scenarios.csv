@@ -1,0 +1,13 @@
+scenario,fault,online_nests,connected_depth,bypasses,delivered_points,energy_spent,build_turns,freight_minutes,recharges,flight_blocked
+The fork,normal,4,59,0,22,674,41,645,14,0
+First bridge,normal,3,54,0,17,475,36,505,9,0
+Shared airspace,break,2,54,1,12,674,41,645,14,0
+Two crews,normal,6,105,0,32,1164,64,1128,32,0
+Shared collapse,zone,1,8,0,7,674,41,645,14,0
+Independent entrances,signal,4,59,0,24,792,36,511,15,0
+Reserve endurance,cut,3,59,0,17,674,41,645,14,0
+Long passage,normal,3,82,0,17,547,40,611,11,0
+Crowded refuge,break,2,54,1,12,698,40,739,14,0
+No reserves,break,1,8,0,7,564,33,473,11,0
+Two stations lost,cascade,1,8,0,7,909,59,931,23,0
+Beyond the temple,normal,6,132,0,42,1299,119,2188,40,0

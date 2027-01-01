@@ -1,0 +1,36 @@
+.wide{width:min(1100px,98vw);max-width:100%;max-height:96dvh;padding:20px}
+:fullscreen .wide,html.focus .wide{width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:2vw max(2vw,calc(50vw - 630px))}
+html.focus main,:fullscreen main{max-width:1600px;width:96%;margin:auto}
+html.focus header{position:sticky;top:0;z-index:5}
+.shelf{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
+#collection{display:grid;grid-template-columns:repeat(3,1fr);max-height:65dvh;overflow:auto;gap:7px}
+#collection button{font-size:13px;padding:7px 3px}
+#collection button[aria-pressed=true]{border-color:#74e3db;background:#204450}
+#collection svg{display:block;height:62px;width:100%}
+#specimen,.camera{background:radial-gradient(ellipse at center,#1941556b,transparent 70%),linear-gradient(#427d9226 1px,transparent 1px),linear-gradient(90deg,#427d9226 1px,transparent 1px),#071520;background-size:auto,26px 26px,26px 26px,auto;border:1px solid #305261;border-radius:12px}
+#specimen{padding:18px}
+#specimen svg{width:100%;height:35dvh;filter:drop-shadow(0 10px 16px #010714)}
+#progressNodes{display:flex;gap:6px;overflow:auto;margin:14px 0}
+#progressNodes button{flex:1;white-space:nowrap;font-size:12px}
+#progressNodes .active{border-color:#65e8c4;color:#65e8c4}
+#seek{width:100%;accent-color:#6ce8d7;cursor:pointer;display:block;padding:0}
+#feeds{display:grid;gap:10px;margin-top:16px}
+.camera{overflow:hidden}
+.camera svg{width:100%;display:block;max-height:46dvh}
+.camera .row{padding:10px 14px;background:#142838cf}
+.camera small{color:#c0dce8}
+#marker{max-width:100%;min-width:0;flex:1}
+#theatre details{font-size:14px;color:#c1d9e5}
+#theatre button,#theatre select{font-size:13px}
+@media(max-width:700px){
+.wide{padding:12px}.wide h2{font-size:18px}
+.shelf{display:block}#specimen{padding:10px}#specimen svg{height:19dvh}#specimen p{font-size:13px;margin:3px 0}
+#collection{margin-top:10px;max-height:35dvh;grid-template-columns:repeat(3,1fr)}
+#collection button{font-size:11px}#collection svg{height:43px}
+#theatre button,#theatre select{padding:7px;font-size:12px}
+#marker{flex-basis:100%}.camera .row{font-size:13px}.wide .row{gap:6px}
+}
+#pilot{padding:14px;margin-top:12px;border:1px solid #f8c676;border-radius:12px;background:#30291f}
+#pilot p{margin:6px 0;font-size:14px}
+#pilot button{margin-top:7px}#pilot strong{color:#ffdb92}
+#crewlog{color:#92e3d5}

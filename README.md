@@ -1,12 +1,27 @@
 # DRONE HIVE · Federated Colony Reconnaissance
 
-**Bee-inspired multi-colony research software for fault-tolerant, non-invasive exploration of hazardous or inaccessible terrain.** A reproducible Python simulation is complemented by a **scripted** React/Three.js mission console. Archaeological landscapes are **Göbekli Tepe-inspired visualizations, not licensed surveys or actual archaeological measurements**.
+**How far can a bee-inspired colony explore when a relay fails?** This repository includes a reproducible Python simulation, a scripted Three.js console and a playable browser game. The game uses interpretive layouts and illustrative settings. All flight and site tests here are virtual.
 
 ![Federated colony web and midpoint egg bypass](assets/architecture/colony-web.svg)
 
 **Research status:** Stage One is a frozen 2D historical simulation; Stage Two is an early **engineering validation**, not a physical drone system or proof of egg superiority. [Research papers](papers/README.md) · [Data catalog](data/README.md) · [Full research index](docs/INDEX.md).
 
 ---
+
+## Play Depth Lab
+
+Open [depth-lab/dist/index.html](depth-lab/dist/index.html) **from a downloaded copy** in a modern browser. No install or build is required. GitHub's file viewer displays the source. To serve it locally from the repository root, run `python -m http.server 8000 --directory depth-lab/dist --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:8000/).
+
+**Try the fork first.** Press **Break N2**, change West gallery to channel B and apply. Watch the second branch reconnect. Then try **Shared collapse** to see what happens when physical damage takes out nearby eggs.
+
+| Göbekli Tepe · Quake | Pompeii · Ash cloud | Baia · Submerged villa |
+|---|---|---|
+| ![Quake cuts off the fork](assets/depth-lab/quake.gif) | ![Eggs relay messages as radio reach drops](assets/depth-lab/ash.gif) | ![A swimmer crosses the submerged villa](assets/depth-lab/swim.gif) |
+| Two of five stations stay online. | Three links switch to eggs until the air clears. | Switch from wings to a sealed swimmer to move. |
+
+Choose **Full screen** to explore, **Move parts** to reposition hardware, **Deploy** to follow deliveries and **Pilot decision** to approve or recall a Scout. The game includes 12 challenges, 21 component designs and a short optional tour.
+
+[Player guide and model limits](depth-lab/README.md) · [Challenge outputs](depth-lab/scenarios.csv) · [Regression tests](depth-lab/test.cjs)
 
 ## Explore the project
 
