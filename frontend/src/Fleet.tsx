@@ -22,7 +22,7 @@ export function Fleet(){
             style={kind===id?{background:roles[id][1],color:'#071728'}:{}}>{roles[id][0]}</button>)}
       </div>
       <div className="fleet-stage">
-        {open&&<Canvas dpr={[1,2]} camera={{position:[3.6,2.1,5],fov:38}} gl={{alpha:true,antialias:true}}>
+        {open&&<Canvas dpr={[1,2]} camera={{position:[3.85,3.45,3.7],fov:window.innerWidth<620?35:28}} gl={{alpha:true,antialias:true}}>
           <hemisphereLight args={['#d2ebff','#b59383',1.65]}/>
           <directionalLight position={[4,7,3]} intensity={2.5}/>
           <directionalLight position={[-4,2,-3]} color="#8bdcff" intensity={3}/>

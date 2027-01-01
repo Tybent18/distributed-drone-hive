@@ -31,6 +31,7 @@ try {
    }
   }
   if(id==='overview'){
+   await page.setViewportSize({width:1280,height:960});
    await page.getByRole('button',{name:'Inspect drones'}).click();
    const dialog=page.getByRole('dialog');
    for(const [role,file] of [['Queen','queen'],['Relay Handler','relay'],['Retriever','retriever'],['Worker','worker']]){
@@ -41,6 +42,15 @@ try {
     await dialog.screenshot({path:'../assets/readme/colony-drone-'+file+'.png'});
    }
    await page.keyboard.press('Escape');
+   await dialog.waitFor({state:'hidden'});
+   await page.setViewportSize({width:390,height:844});
+   await page.getByRole('button',{name:'Inspect drones'}).click();
+   await dialog.getByRole('button',{name:'Queen',exact:true}).click();
+   await dialog.locator('canvas').waitFor();
+   await page.waitForTimeout(700);
+   if(await dialog.evaluate(el=>el.scrollWidth>el.clientWidth))throw Error('Drone viewer overflow');
+   await dialog.screenshot({path:'../assets/readme/colony-drone-mobile.png'});
+   await dialog.getByRole('button',{name:/Close/}).click();
    await dialog.waitFor({state:'hidden'});
   }
   console.log('Captured six DISTINCT interactive event frames:',id);

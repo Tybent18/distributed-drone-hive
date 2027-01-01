@@ -153,7 +153,7 @@ export function BeeDrone({x=0,z=0,index=0,kind,scale=1,inspect=false}:{
       body.current.position.set(x+.34*Math.sin(t*.39+index*1.8),1.25+.14*Math.sin(t*2.5+index*1.3),z+.32*Math.cos(t*.43+index));
       body.current.rotation.set(.085*Math.cos(phase),.47*Math.sin(t*.44+index),.048*Math.sin(phase*2));
     }
-    const stroke=inspect?.24:.23+.31*Math.sin(t*23+index);
+    const stroke=inspect ? .12 : .23+.31*Math.sin(t*23+index);
     left.current.rotation.x=stroke;
     right.current.rotation.x=-stroke;
   });
