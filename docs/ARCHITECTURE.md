@@ -1,9 +1,25 @@
 # Architecture — Federated Drone Hive
 
-![Colony webs and failover bridge](../assets/architecture/colony-web.svg)
+[Depth Lab gallery](DEMOS.md) · [Planner comparisons](CHALLENGES.md) · [Player guide](../depth-lab/README.md)
+
+![Queen, Handlers, Workers and swimmer](../assets/depth-lab/bees.png)
+
+## Browser game
+
+| Module | Responsibility |
+|---|---|
+| [engine.js](../depth-lab/dist/engine.js) | Construction graph, power budget, radio recovery, freight events and Scout projections |
+| [play.js](../depth-lab/dist/play.js) and [game.js](../depth-lab/dist/game.js) | Twelve presets, editing, competing crews, fault selection and result comparisons |
+| [world.js](../depth-lab/dist/world.js) | Movable hardware and local reach in three interpretive terrains |
+| [deck.js](../depth-lab/dist/deck.js) | Deployment clock, recharge display, pilot decisions and viewport handling |
+| [hangar.js](../depth-lab/dist/hangar.js) | Shared vector designs for the field, viewer and parts catalog |
+
+The terrain reads the plan and renders its deployment events. Terrain edits only affect local links. The planner uses a separate depth graph. The colony description below gives the baseline design. Experimental crew changes can depart from that baseline.
+
+![Hive structures, egg and modular kit](../assets/depth-lab/hives.png)
 
 ## Overview
-Drone Hive targets non-invasive exploration of dangerous and unstable terrain, including archaeologically sensitive sites. The present implementation is a **dimensionless 2-D software simulator**, not a physical system.
+Drone Hive targets non-invasive exploration of dangerous and unstable terrain, including archaeologically sensitive sites. The repository contains a dimensionless Python model, a playable browser simulator and an earlier scripted Three.js console.
 
 The network is a **web of independent Node 0-rooted colony systems**, never merely one linear sequence. Every colony has precisely **one Queen at its Node 1**, with **three Node 1 Handlers** responsible for delegated succession, construction, logistics and recovery. Every Node 2+ has **one Relay Handler and one Retriever Handler** plus mission-dependent Workers. There are no downstream Queens. Cross-colony links permit communication and rescue assistance, never command takeover.
 
@@ -14,7 +30,7 @@ The network is a **web of independent Node 0-rooted colony systems**, never mere
 3. **Energy graph:** finite solar/backup supply, modules, storage and estimated lossy parent-to-child delivery. Communicating does not imply energy transfer.
 
 ## Hybrid modular nest
-A foldable chassis carries interchangeable **energy, communications, local computing, docking, data storage, and contingency** modules. Commissioning requires stable placement, viable power and radios, checked docking and human-approved deployment. Each commissioned nest must stage midpoint reserve eggs between itself and its parent before onward expansion. Physical limits (mass, actuator capabilities, route feasibility) remain research questions.
+A foldable chassis carries interchangeable **energy, communications, local computing, docking, data storage, and contingency** modules. Commissioning requires stable placement, viable power and radios, checked docking and human-approved deployment. The human-accessible N0–N1 route has no egg. Expansion routes normally stage one midpoint egg. Depth Lab allows zero to three spaced eggs per expansion route. Physical limits (mass, actuator capabilities, route feasibility) remain research questions.
 
 ## Drone roles and recording
 | Role | Equipment / intent |
@@ -36,7 +52,7 @@ Eggs are **limited-capacity temporary micro-nests**, prepositioned halfway betwe
 ## Fault model
 Energy, structural hardware, destruction and blocked access trigger immediate affected-colony protective recall to reachable viable nests or activated eggs. Communications-only interruption is investigated before assuming structural damage; bounded timeout triggers failsafe. Multiple simultaneous node faults may overwhelm all available bridges. Restoring a node returns eligible eggs to standby; return/refuge and charge require finite energy. Other colonies provide communication/rescue only.
 
-## Software map
+## Python software map
 - `colony_web.py`: physical/communications/energy distinctions, colony hierarchy, assigned bee sensors, egg bridge and node outage model.
 - `colony_web_ui.py`: live tactical viewport, hierarchy inspector and fault injection.
 - `web_demo.py`: model-driven animated demonstration.

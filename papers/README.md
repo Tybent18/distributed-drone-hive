@@ -1,5 +1,7 @@
 # Drone Hive — Research Paper Library
 
+For the current interactive prototype, see the [Depth Lab gallery](../docs/DEMOS.md) and [planner examples](../docs/CHALLENGES.md). The manuscript below retains its original scope. The game examples are separate software demonstrations.
+
 [Project home](../README.md) · [Research documentation](../docs/INDEX.md) · [Experimental evidence](../data/README.md)
 
 This folder hosts **draft manuscripts**, not published peer-reviewed articles. Authorship and affiliation must be confirmed before submission. Numerical results refer to *software simulations* unless the manuscript specifically says otherwise.

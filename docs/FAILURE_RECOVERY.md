@@ -1,5 +1,13 @@
 # Failure and Recovery — Federated Drone Hive
 
+## Replay the fork
+
+![Two branches contend for one upstream egg](../assets/depth-lab/fork.gif)
+
+In [Shared airspace](CHALLENGES.md), switching West gallery to B restores the second bypass. Alternating time slots is another option, with a throughput penalty. An upstream egg can still saturate and a shared collapse can remove several pads. Refuge spaces are assigned independently of radio. A working bypass carries messages only.
+
+The recovery procedure below describes the intended architecture. The game resolves fault snapshots after construction. Its separate terrain tests local reach and its playback models deliveries and one optional probe per Scout-equipped nest. Physical repairs and multi-drone evacuations remain design goals.
+
 The behavior here is a conceptual simulation protocol, **not hardware-certified flight logic**.
 
 ## Distinguish failures

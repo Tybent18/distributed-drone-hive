@@ -1,5 +1,13 @@
 # Drone Hive — Research Roadmap
 
+## Playable prototype
+
+- [x] [Depth Lab](../depth-lab/README.md) with three site layouts, movable hardware, 21 component illustrations and portrait/landscape controls.
+- [x] [Twelve challenges and paired configurations](CHALLENGES.md), delivery scheduling, recharge queues and human responses to Scout requests.
+- [ ] Couple terrain edits to planner costs and obstruction-aware routing, then compare both outputs against a shared trace.
+- [ ] Test fleet size under matched energy, parts and charging capacity. Track delivered data, recovery workload and correlated failures.
+- [ ] Replace placeholder pack and payload values with measured component data before drawing physical conclusions.
+
 [Project home](../README.md) · [Documentation](INDEX.md) · [Research papers](../papers/README.md) · [Evidence](../data/README.md)
 
 ## Stage One — archived and verified inside the dimensionless simulator

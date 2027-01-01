@@ -1,27 +1,66 @@
-# DRONE HIVE · Federated Colony Reconnaissance
+# Drone Hive • Depth Lab
 
-**How far can a bee-inspired colony explore when a relay fails?** This repository includes a reproducible Python simulation, a scripted Three.js console and a playable browser game. The game uses interpretive layouts and illustrative settings. All flight and site tests here are virtual.
+![Depth Lab — Retriever carrying hive modules, Queen hive, emergency egg and survey nest](assets/depth-lab/cover.png)
 
-![Federated colony web and midpoint egg bypass](assets/architecture/colony-web.svg)
+**What happens when two exploration teams lose the same junction?** Build a colony, move its hardware and decide how much energy a Scout can spend before returning. Depth Lab is a playable browser simulation for testing design ideas about bee-inspired exploration.
 
-**Research status:** Stage One is a frozen 2D historical simulation; Stage Two is an early **engineering validation**, not a physical drone system or proof of egg superiority. [Research papers](papers/README.md) · [Data catalog](data/README.md) · [Full research index](docs/INDEX.md).
-
----
+[Demo gallery](docs/DEMOS.md) · [Player guide](depth-lab/README.md) · [Compare all 12 challenges](docs/CHALLENGES.md) · [Research index](docs/INDEX.md)
 
 ## Play Depth Lab
 
-Open [depth-lab/dist/index.html](depth-lab/dist/index.html) **from a downloaded copy** in a modern browser. No install or build is required. GitHub's file viewer displays the source. To serve it locally from the repository root, run `python -m http.server 8000 --directory depth-lab/dist --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:8000/).
+[Download the repository](https://github.com/Tybent18/distributed-drone-hive/archive/refs/heads/main.zip), extract it and open **`depth-lab/dist/index.html`** in a browser. No build or account required. GitHub displays HTML as source. To serve the game locally, run the following command from the project root, then open [localhost](http://127.0.0.1:8000/).
 
-**Try the fork first.** Press **Break N2**, change West gallery to channel B and apply. Watch the second branch reconnect. Then try **Shared collapse** to see what happens when physical damage takes out nearby eggs.
+```bash
+python -m http.server 8000 --directory depth-lab/dist --bind 127.0.0.1
+```
+
+### First experiment • The fork
+
+1. Choose **The fork** and press **Break N2**. East vault and West gallery now need the same upstream egg.
+2. Select **West gallery**, switch **Radio channel** to **B** and apply. Both branches can report again.
+3. Choose **Shared collapse**. Check how many emergency pads survive. A second channel cannot replace damaged hardware.
+
+![Four planner states showing N2 failure, a second channel and shared physical damage](assets/depth-lab/fork.gif)
+
+### Explore three environments
+
+Use **Full screen** in either orientation. Tap to travel, drag to orbit, or select **Move parts** to reposition eggs and nests. The terrain models use interpretive layouts and synthetic hazards. Open **Site notes** for sources and limits.
 
 | Göbekli Tepe · Quake | Pompeii · Ash cloud | Baia · Submerged villa |
 |---|---|---|
 | ![Quake cuts off the fork](assets/depth-lab/quake.gif) | ![Eggs relay messages as radio reach drops](assets/depth-lab/ash.gif) | ![A swimmer crosses the submerged villa](assets/depth-lab/swim.gif) |
 | Two of five stations stay online. | Three links switch to eggs until the air clears. | Switch from wings to a sealed swimmer to move. |
 
-Choose **Full screen** to explore, **Move parts** to reposition hardware, **Deploy** to follow deliveries and **Pilot decision** to approve or recall a Scout. The game includes 12 challenges, 21 component designs and a short optional tour.
+### Follow a delivery
 
-[Player guide and model limits](depth-lab/README.md) · [Challenge outputs](depth-lab/scenarios.csv) · [Regression tests](depth-lab/test.cjs)
+Choose **Deploy**. Follow a Retriever from the Queen hive to the first expansion nest. The incoming crew travels dormant, docks and activates after assembly. This loop samples the N2 schedule at selected events.
+
+![Retriever transports a kit, installs an egg and delivers the dormant N2 crew](assets/depth-lab/deployment.gif)
+
+### Make the pilot decision
+
+At the first Scout request, immediate recall projects 30% charge at landing. One extra leg projects 24%. The default protected reserve is 20%. The pilot has 30 seconds to respond before automatic recall.
+
+![N1 Scout comparison of returning now and extending the survey](assets/depth-lab/pilot.gif)
+
+### Inspect the colony
+
+The **Parts hangar** contains nine drone designs and twelve station, refuge and assembly designs. Each silhouette comes from the browser game's artwork. Dimensions, endurance and costs remain open engineering questions.
+
+![Queen, three Handler designs, four Workers and sealed swimmer](assets/depth-lab/bees.png)
+
+![Energy root, Queen hive, four expansion nests, emergency egg and five construction parts](assets/depth-lab/hives.png)
+
+## How to read the results
+
+| View | What it measures |
+|---|---|
+| Terrain | Local links including camp. Moving equipment changes these links. |
+| Depth planner | Reachable nests excluding camp, survey points, shelter, energy and scheduling. Terrain edits leave these calculations unchanged. |
+| Deployment viewer | Freight events and optional Scout choices. Approval changes the Scout trip and decision log. |
+| Python research | Separate historical and diagnostic simulations with their own methods and datasets. |
+
+[Default runs](depth-lab/scenarios.csv) · [Paired examples](depth-lab/comparisons.csv) · [Software tests](depth-lab/test.cjs) · [Earlier Three.js console](docs/CONSOLE_ARCHIVE.md)
 
 ## Explore the project
 
@@ -30,7 +69,7 @@ Choose **Full screen** to explore, **Move parts** to reposition hardware, **Depl
 | 📖 | **[Research papers](papers/README.md)** | [Paper 1 draft](papers/DRONE_HIVE_RESEARCH_MANUSCRIPT.md), preliminary results and future publications |
 | 📈 | **[Results & figures](docs/FIGURES.md)** | The archived policy comparison, time-series trajectories and numeric evidence |
 | 🧬 | **[System architecture](docs/ARCHITECTURE.md)** | Independent Queens, Relay/Retriever Handlers, specialist Workers, and midpoint eggs |
-| 🐝 | **[Six 3D demos](docs/DEMOS.md)** | Animated scripted colony scenarios and how to run the frontend |
+| 🐝 | **[Depth Lab demos](docs/DEMOS.md)** | Terrain, relay failure, delivery and pilot choices |
 | 🧪 | **[Experiments & methods](docs/INDEX.md)** | Stage One methods, Stage Two protocol, invariant tests and reproducibility |
 | 🔒 | **[Safety and roadmap](docs/SAFETY.md)** | Research/physical limitations, regulatory boundaries, and next milestones |
 
@@ -46,43 +85,13 @@ Choose **Full screen** to explore, **Move parts** to reposition hardware, **Depl
 
 [Read the initial Stage Two results](docs/STAGE_TWO_INITIAL_TEST_RESULTS.md) · [Study protocol](docs/STAGE_TWO_EXPERIMENT_PROTOCOL.md) · [Full evidence catalog](data/README.md)
 
-## Stage One: actual archived comparison
+## Archived Stage One comparison
 
 These figures originate from the **September 15, 2026 frozen Python simulation**. They are not from the 3D frontend or the new midpoint eggs.
 
-![Simulated coverage and drone survival by historical deployment policy](data/stage_one_baseline/runs/2026-09-15_relay-policy-v1/policy_comparison.png)
-
-![Archived simulation progression across five seeds](data/stage_one_baseline/runs/2026-09-15_relay-policy-v1/exploration_trajectories.png)
+[View the original Stage One charts](docs/FIGURES.md)
 
 **Key finding within the historical model:** fixed relay produced **51.58% mapped area / 74.17% final drone survival**, whereas the adaptive-frontier policy produced **100% nominal survival but 0% in the specified first-relay failure**. There is no carrier-only relay-failure trial. These figures motivate resilience research; they do **not** validate the new egg-based architecture. [Inspect individual runs, standard deviations and the manifest](data/stage_one_baseline/runs/2026-09-15_relay-policy-v1/).
-
-## Interactive mission-control demonstration
-
-Choose **Inspect drones** in the 3D console to rotate and zoom each bee. The map shows representative roles. Use the node inspector for assigned counts. These are concept models for the scripted demonstration.
-
-| Queen · crown array | Relay Handler · twin signal loops |
-| --- | --- |
-| ![Queen](assets/readme/colony-drone-queen.png) | ![Relay Handler](assets/readme/colony-drone-relay.png) |
-| **Retriever · folding grippers** | **Worker · survey optics** |
-| ![Retriever](assets/readme/colony-drone-retriever.png) | ![Worker](assets/readme/colony-drone-worker.png) |
-
-![Real 3D frontend browser capture showing the staged colony response](assets/readme/threejs-colony-console.png)
-
-**Concept animation — N2 failure and temporary emergency eggs:**
-
-![Scripted midpoint egg bypass](assets/readme/colony-bridge.gif)
-
-The frontend also has five other scripted galleries: [Colony Web](docs/DEMOS.md#1-colony-web-and-bee-roles), [Multi-Failure](docs/DEMOS.md#3-concurrent-failures-in-separate-colonies), [Comms Diagnosis](docs/DEMOS.md#4-communications-only-diagnosis), [Root Energy](docs/DEMOS.md#5-root-energy-failure), and [Retriever Recovery](docs/DEMOS.md#6-retriever-recovery-and-return-to-standby). **None is a live Python experiment recording.** Use [the complete demos page](docs/DEMOS.md) for all six GIFs and the separate Python-driven view.
-
-Launch the 3D frontend:
-
-\`\`\`bash
-cd frontend
-npm install
-npm run dev
-\`\`\`
-
-Select a demo and use **Next Event / Previous** to explore its six illustrated stages. The README GIFs loop three keyframes each.
 
 ## System design: colony autonomy, physical hives and backup eggs
 
@@ -90,16 +99,16 @@ Select a demo and use **Next Event / Previous** to explore its six illustrated s
 |---|---|
 | **N0 energy root** | Each colony starts with a distinct finite-energy origin; **no Queen at N0** |
 | **N1 Queen hive** | **One Queen, exactly three multifunction Handlers** per independent colony |
-| **N2+ expansion hive** | One **Relay Handler**, one **Retriever Handler**, and specialist Workers |
+| **N2+ expansion hive** | Baseline of one **Relay Handler**, one **Retriever Handler**, and specialist Workers. Depth Lab allows variants. |
 | **Scout / Mapping / Imaging / Environment Workers** | Non-contact tasks with proposed camera, depth, LiDAR, photogrammetry and environmental payloads |
-| **Midpoint contingency egg** | Physical limited-energy micro-nest for refuge, buffering, bounded charging and emergency radio |
+| **Contingency egg** | Stationary temporary refuge and radio relay. Expansion routes can stage up to three spaced eggs. The entrance link has none. |
 | **Cross-colony routes** | Communication and authorized rescue assistance; **never inter-colony command takeover** |
 
 Permanent construction, radio connectivity and electrical power are **different graphs**. A failure can trigger a temporary **N1 ↔ E1 ↔ E2 ↔ N3** radio bypass around N2 **only if** both egg relays are powered and all links are viable. This is a **testable hypothesis**, not a guaranteed function.
 
 [Full architecture](docs/ARCHITECTURE.md) · [Founder design constraints](docs/COLONY_VISION.md) · [Failure and recovery](docs/FAILURE_RECOVERY.md)
 
-## Run the actual Python simulation and tests
+## Run the Python simulation and tests
 
 \`\`\`bash
 python -m venv .venv

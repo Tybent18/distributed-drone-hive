@@ -1,5 +1,9 @@
 # Drone Hive — Experimental Evidence Catalog
 
+## Depth Lab • illustrative browser outputs
+
+[Default challenge CSV](../depth-lab/scenarios.csv) contains twelve rows. [Configuration comparisons](../depth-lab/comparisons.csv) contains 24 rows, two per challenge, including the same twelve defaults. Do not pool the files as independent trials. Use the [reproduction instructions and field definitions](../docs/CHALLENGES.md#reproduce-the-table). The terrain and pilot animations are examples of separate views. Keep these outputs apart from the research runs below.
+
 [Project home](../README.md) · [Documentation index](../docs/INDEX.md) · [Figures](../docs/FIGURES.md) · [Research manuscripts](../papers/README.md)
 
 **Evidence status:** A GitHub CI check proves that code ran under the modeled assumptions; it does not prove a real-world UAV deployment. **Frozen Stage One** numerical results must not be combined into Stage Two effect estimates.

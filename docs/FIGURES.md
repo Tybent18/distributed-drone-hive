@@ -1,5 +1,11 @@
 # Figures, Plots, and Their Evidence Boundaries
 
+## Current visual guide
+
+[Depth Lab animations and 21 design illustrations](DEMOS.md) · [Planner comparisons](CHALLENGES.md) · [Earlier WebGL scenes](CONSOLE_ARCHIVE.md)
+
+The illustrated browser outputs use the JavaScript model. The plots below retain their original Python run provenance.
+
 [README](../README.md) · [Stage One dataset](../data/stage_one_baseline/runs/2026-09-15_relay-policy-v1/) · [Stage Two test protocol](STAGE_TWO_EXPERIMENT_PROTOCOL.md)
 
 ## Stage One — historical, measured *inside the abstract simulator*

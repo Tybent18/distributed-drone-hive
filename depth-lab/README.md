@@ -1,5 +1,9 @@
 # Depth Lab • Player and experiment guide
 
+![Depth Lab and the current colony designs](../assets/depth-lab/cover.png)
+
+[Watch the six demos](../docs/DEMOS.md) · [Compare all 12 setups](../docs/CHALLENGES.md) · [Inspect the fleet and parts](../docs/DEMOS.md#hardware-gallery)
+
 Open `dist/index.html` locally or serve the directory using the [root instructions](../README.md#play-depth-lab). All game assets are local. The feedback link prepares an issue for review on GitHub. Site references open external pages.
 
 ## Take a first flight

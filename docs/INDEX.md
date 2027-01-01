@@ -1,8 +1,16 @@
 # Drone Hive — Research and Documentation Index
 
+## Start with the playable game
+
+[Open Depth Lab locally](../README.md#play-depth-lab) · [Current demos](DEMOS.md) · [All challenges](CHALLENGES.md) · [Player guide](../depth-lab/README.md)
+
+![Depth Lab fleet and field simulator](../assets/depth-lab/cover.png)
+
+Use the terrain to move equipment, the planner to compare configurations, and playback to follow individual deliveries. The Python experiments follow separate protocols. The [earlier Three.js gallery](CONSOLE_ARCHIVE.md) remains available for reproducing that console.
+
 [Project home](../README.md) · [Research papers](../papers/README.md) · [Evidence catalog](../data/README.md) · [Demos](DEMOS.md)
 
-This is the documentation home for the *software-only* Drone Hive project. It distinguishes **proposed architecture**, **working Python simulation**, **scripted 3D frontend**, and **validated experimental evidence**.
+This is the documentation home for the *software-only* Drone Hive project. It distinguishes **proposed architecture**, **working Python simulation**, **playable Depth Lab**, **scripted 3D frontend** and **archived model evidence**.
 
 ## Research and reproducibility
 
@@ -26,7 +34,7 @@ This is the documentation home for the *software-only* Drone Hive project. It di
 | [Failure recovery](FAILURE_RECOVERY.md) | Emergency refuge and conditional egg radio bridging |
 | [Safety and scope](SAFETY.md) | Limitations, operator oversight and environmental restrictions |
 | [Research roadmap](ROADMAP.md) | Present validation and pending milestones |
-| [Interactive demo gallery](DEMOS.md) | Six scripted WebGL GIFs and actual model-driven Python demonstrations |
+| [Interactive demo gallery](DEMOS.md) | Depth Lab animations and current bee designs |
 | [Python simulator](../drone_hive/colony_web.py) | Source of numerical Stage Two engineering checks |
 | [3D frontend](../frontend/) | Scripted interaction, **not** real Python state |
 
@@ -44,7 +52,7 @@ python -m drone_hive.stage_two_ablation --output results/stage-two-ablation
 
 The `results/` directory is diagnostic output, not a frozen publication dataset. Report the Git commit, package versions, all seeds and assumptions before claiming any comparison.
 
-## Status of Stage Two PR
+## Stage Two implementation history
 
 [Stage Two research PR #4](https://github.com/Tybent18/distributed-drone-hive/pull/4) contains the upgraded ledger, refuge checks, line-of-sight *geometry* and C0–C6 engineering ablation. Merge status and test verification are available on the PR page; do not interpret green CI as validation of physical drones.
 
