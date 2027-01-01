@@ -1,3 +1,4 @@
+import {Fleet} from './Fleet';
 import {useEffect,useState} from 'react';
 import {Scene} from './Scene';
 import {hives,eggs,hivesById,eggsById,colonies,State,Failure,start,inject,restore,activeEggs,bridge} from './model';
@@ -20,7 +21,7 @@ function App(){
  <header className="header"><div className="brand"><span>⬡</span><div><h1>DRONE HIVE <em>/ COLONY OPS</em></h1><small>HAZARDOUS TERRAIN RECON · FEDERATED EXPANSION NETWORK</small></div></div>
  <div className="expedition">◈ &nbsp;<b>GÖBEKLI TEPE–INSPIRED EXPEDITION</b><small>PROCEDURAL 3D TERRAIN · NON-INVASIVE RESEARCH CONCEPT</small></div>
  <div className="indicator"><b>● 3D LIVE VIEW</b><small>CONCEPT SIMULATION</small></div></header>
- <div className="demo-strip" aria-label="Demonstration gallery"><span>DEMO GALLERY</span>{demos.map(d=><button key={d.id} title={d.detail} className={demo===d.id?"demo-choice current":"demo-choice"} onClick={()=>pickDemo(d.id)}>{d.title}</button>)}</div>
+ <div className="demo-strip" aria-label="Demonstration gallery"><Fleet/><span>DEMO GALLERY</span>{demos.map(d=><button key={d.id} title={d.detail} className={demo===d.id?"demo-choice current":"demo-choice"} onClick={()=>pickDemo(d.id)}>{d.title}</button>)}</div>
  <div className="layout"><aside className="left panel"><h2>⬡ COLONY HIERARCHY</h2><div className="trees">
  {colonies.map(c=><div key={c} className="colony"><h3><i style={{color:c==='A'?'#ffd074':c==='B'?'#68dbf5':'#60e7aa'}}>⬡</i> COLONY {c}<small>{Object.keys(state.failure).some(id=>id.startsWith(c+':'))?'INCIDENT':'ONLINE'}</small></h3>
  {hives.filter(n=>n.colony===c).map(n=><button key={n.id} onClick={()=>setSelected(n.id)} className={'treeitem '+(selected===n.id?'chosen':'')+(state.failure[n.id]?' failed':'')}><span>{n.level===0?'☀':n.level===1?'♛':'⬡'}</span><b>N{n.level}</b> {n.level===0?'Energy Root':n.level===1?'Queen Hive':'Expansion Hive'} {state.failure[n.id]&&<i>!</i>}</button>)}

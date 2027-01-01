@@ -43,6 +43,14 @@ These figures originate from the **September 15, 2026 frozen Python simulation**
 
 ## Interactive mission-control demonstration
 
+Choose **Inspect drones** in the 3D console to rotate and zoom each bee. The map shows representative roles. Use the node inspector for assigned counts. These are concept models for the scripted demonstration.
+
+| Queen · crown array | Relay Handler · twin signal loops |
+| --- | --- |
+| ![Queen](assets/readme/colony-drone-queen.png) | ![Relay Handler](assets/readme/colony-drone-relay.png) |
+| **Retriever · folding grippers** | **Worker · survey optics** |
+| ![Retriever](assets/readme/colony-drone-retriever.png) | ![Worker](assets/readme/colony-drone-worker.png) |
+
 ![Real 3D frontend browser capture showing the staged colony response](assets/readme/threejs-colony-console.png)
 
 **Concept animation — N2 failure and temporary emergency eggs:**
