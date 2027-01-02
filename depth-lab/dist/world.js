@@ -154,7 +154,7 @@ const field=(()=>{
   const viewer=$('theatre').open
   for(const r of result.rows.filter(v=>v.ok)){
    const a=lookup(r.parent),b=lookup(r.id),eggs=hardware.filter(e=>e.egg&&e.a===r),path=[a,...eggs,b]
-   const direct=link(a,b),relay=p.eggReserve>0&&!direct&&path.slice(1).every((v,i)=>link(path[i],v))
+   const direct=link(a,b),relay=r.pods.length>0&&r.pods.every(t=>t.available>=p.windows)&&!direct&&path.slice(1).every((v,i)=>link(path[i],v))
    if(live.has(a)&&(direct||relay)){live.add(b);if(relay)via++}
    if(!viewer||clock>=result.flights.ready[r.id]){
     const track=relay?path:[a,b]

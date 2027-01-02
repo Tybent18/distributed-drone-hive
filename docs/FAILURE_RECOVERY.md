@@ -1,5 +1,7 @@
 # Failure and Recovery — Federated Drone Hive
 
+**Before suggesting a safeguard** · [Check the contingency register](CONTINGENCIES.md). Find the closest test ID, its outcome and the remaining questions. Try **Long missions** below **Cut a link** for 480 storage cases across five maintenance policies.
+
 [January 2027 experiments and graphs](../studies/egg_v1/) cover independent emergency power, placement, shared damage, depth and simulated pilot decisions. Eggs have radio contact with nests and no tether power connection.
 
 ## Replay the fork

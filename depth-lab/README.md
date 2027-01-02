@@ -1,8 +1,10 @@
 # Depth Lab • Player and experiment guide
 
+**Before suggesting a safeguard** · [Check the contingency register](../docs/CONTINGENCIES.md). Find the closest test ID, its outcome and the remaining questions. Try **Long missions** below **Cut a link** for 480 storage cases across five maintenance policies.
+
 ## Read the energy comparison
 
-Eggs communicate with nests by radio. They arrive precharged and never receive power from the nest tether. A stationary egg can spend its own reserve on emergency wireless charging and relay service. Both models idealize standby draw as zero. Precharging still requires an external source. The experiments exclude that source from camp spending.
+Eggs communicate with nests by radio. They arrive precharged and never receive power from the nest tether. A stationary egg can spend its own reserve on emergency wireless charging and relay service. The original zero-year experiments exclude storage losses. Depth Lab now models passive losses and checks when years advance. Precharging still requires an external source. The experiments exclude that source from camp spending.
 
 Depth Lab assigns 24 independent units per egg by default, four per sheltered drone and one per egg per reserved bypass interval. Radio reservations can consume charge even if onward forwarding fails. Destroyed stock is recorded separately. The terrain view illustrates paths while the planner accounts for reserves. Python ColonyWeb uses a different scale of 45 units per egg, 0.10 per active tick and 80% credit for local charging. Neither scale represents measured watt-hours.
 

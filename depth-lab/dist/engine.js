@@ -4,7 +4,7 @@ const sites=[
  ['East vault',54,505,2],['West gallery',59,177,1],['Shaft',82,371,2],
  ['Sunken temple',105,560,3],['Lower arch',105,238,1],['Flood line',132,385,4],['Camp B',0,690,0],['Portal B',16,634,0]
 ].map(([name,d,x,rock],i)=>({name,d,x,rock,y:78+4.22*d,i}))
-const params={eggReserve:24,reserve:20,cool:3,rate:1.5,mode:0,supply:840,backup:170,parts:76,eff:82,range:44,pack:75,load:5,haul:2.4,kit:5,parallel:1,teams:2,spacing:7,hazard:17,overlap:17,sharing:1,assist:0,tie:0,windows:1,priority:0}
+const params={years:0,fade:4,leak:6,temp:20,rh:50,inspectEvery:0,spares:0,eggReserve:24,reserve:20,cool:3,rate:1.5,mode:0,supply:840,backup:170,parts:76,eff:82,range:44,pack:75,load:5,haul:2.4,kit:5,parallel:1,teams:2,spacing:7,hazard:17,overlap:17,sharing:1,assist:0,tie:0,windows:1,priority:0}
 const names=['Relay','Retriever','Scout','Mapper','Imaging','Environment']
 const jobs=['Survey','Power depot','Radio post','Repair bay']
 const isRoot=i=>i===0||i===9
@@ -29,6 +29,54 @@ function podPositions(a,b,count){
   let t=(i+1)/(count+1)
   return {x:a.x+(b.x-a.x)*t,d:a.d+(b.d-a.d)*t,y:a.y+(b.y-a.y)*t,free:2}
  })
+}
+// Synthetic yearly steps between construction and the fault. No nest-to-egg flow.
+const units=v=>Math.round(v*1000)/1000||0
+function ageEggs(built,states,plan,p){
+ const log={checks:0,swaps:0,missed:0,service:0,retired:0,decay:0,testDraw:0,falseReady:0}
+ const stress=1+Math.max(0,p.temp-20)/20+Math.max(0,p.rh-60)/80
+ const spare={}
+ for(const r of built){
+  spare[r.root]=p.spares
+  const legs=route(r,plan)
+  for(const [i,t] of r.pods.entries()){
+   t.capacity=t.reported=t.remaining
+   t.swaps=0
+   t.last=0
+   const journey=legs.slice(0,-1).reduce((v,l)=>v+length(l.parent,l.id),0)+r.dist*(i+1)/(r.pods.length+1)
+   t.tripCost=Math.ceil(2*journey*p.haul/10)
+   t.access=legs.every(l=>isRoot(l.parent)||states[l.parent].crew[1]>0)
+  }
+ }
+ for(let year=1;year<=p.years;year++)for(const r of built)for(const t of r.pods){
+  const before=t.remaining
+  t.capacity=units(t.capacity*Math.max(0,1-p.fade*stress/100))
+  t.remaining=units(Math.min(t.capacity,before*Math.max(0,1-p.leak*stress/100)))
+  log.decay+=before-t.remaining
+  if(!p.inspectEvery||year%p.inspectEvery)continue
+  log.checks++
+  const draw=Math.min(t.remaining,.25)
+  t.remaining=units(t.remaining-draw)
+  log.testDraw+=draw
+  t.reported=t.remaining
+  t.last=year
+  if(t.remaining>=8+p.windows||p.eggReserve<=t.remaining||!p.spares)continue
+  const camp=states[r.root]
+  if(!t.access||!spare[r.root]||camp.energy<t.tripCost){log.missed++;continue}
+  spare[r.root]--
+  camp.energy-=t.tripCost
+  log.service+=t.tripCost
+  log.retired+=t.remaining
+  t.swaps++;log.swaps++
+  t.remaining=t.capacity=t.reported=p.eggReserve
+ }
+ for(const r of built)for(const t of r.pods){
+  t.available=t.remaining
+  t.falseReady=t.reported>=4&&t.available<4
+  if(t.falseReady)log.falseReady++
+ }
+ for(const key in log)log[key]=units(log[key])
+ return log
 }
 // A turn is a scheduling unit. A construction crew stays assigned until commissioning.
 // Each freight stage reserves that origin's entire Retriever pool for its own turns.
@@ -98,6 +146,7 @@ function run(plan,p,fault,hit,base=false){
   r.days=r.finish-r.start;busy[id]=r.finish;time=Math.max(time,r.finish)
  }
  const built=rows.filter(a=>a.ok)
+ const upkeep=ageEggs(built,states,plan,p)
  const target=states[hit]
  const affected=target?.ok?hit:-1
  // A shared local obstruction takes out nearby pods even on separate channels.
@@ -186,9 +235,10 @@ function run(plan,p,fault,hit,base=false){
  const stock=built.flatMap(a=>a.pods)
  const eggFreight=built.reduce((v,a)=>v+a.eggFreight,0)
  const eggDraw=stock.reduce((v,a)=>v+a.charge+a.radio,0)
- const eggLost=stock.reduce((v,a)=>v+(a.lost?a.remaining:0),0)
+ const eggLost=units(stock.reduce((v,a)=>v+(a.lost?a.remaining:0),0))
  const eggInitial=stock.length*p.eggReserve
- return {eggFreight,eggInitial,eggDraw,eggLost,eggRemaining:eggInitial-eggDraw-eggLost,flights,minutes:flights.end,stops:flights.stops,rows,states,deepest,live,spent,energy,parts,time,data,buffer,links,eggs,online,refuge,exposed,warnings,ties,dual}
+ const eggRemaining=units(stock.reduce((v,a)=>v+(a.lost?0:a.remaining),0))
+ return {...upkeep,swapStock:upkeep.swaps*p.eggReserve,eggFreight,eggInitial,eggDraw,eggLost,eggRemaining,flights,minutes:flights.end,stops:flights.stops,rows,states,deepest,live,spent,energy,parts,time,data,buffer,links,eggs,online,refuge,exposed,warnings,ties,dual}
 }
 
 // Detailed playback clock in assumed minutes. The coarse turn model remains a separate comparator.

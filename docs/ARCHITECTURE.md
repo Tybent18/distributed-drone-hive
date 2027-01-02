@@ -1,5 +1,7 @@
 # Architecture — Federated Drone Hive
 
+**Before suggesting a safeguard** · [Check the contingency register](CONTINGENCIES.md). Find the closest test ID, its outcome and the remaining questions. Try **Long missions** below **Cut a link** for 480 storage cases across five maintenance policies.
+
 [Depth Lab gallery](DEMOS.md) · [Planner comparisons](CHALLENGES.md) · [Player guide](../depth-lab/README.md)
 
 ![Queen, Handlers, Workers and swimmer](../assets/depth-lab/bees.png)

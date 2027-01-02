@@ -1,5 +1,7 @@
 # Drone Hive • Depth Lab
 
+**Before suggesting a safeguard** · [Check the contingency register](docs/CONTINGENCIES.md). Find the closest test ID, its outcome and the remaining questions. Try **Long missions** below **Cut a link** for 480 storage cases across five maintenance policies.
+
 ![Depth Lab — Retriever carrying hive modules, Queen hive, emergency egg and survey nest](assets/depth-lab/cover.png)
 
 **What happens when two exploration teams lose the same junction?** Build a colony, move its hardware and decide how much energy a Scout can spend before returning. Depth Lab is a playable browser simulation for testing design ideas about bee-inspired exploration.

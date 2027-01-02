@@ -126,3 +126,18 @@ for(const mode of [0,1,2]){
 }
 `)
 console.log('Egg isolation and freight passed')
+eval(require('node:fs').readFileSync('dist/engine.js','utf8')+`
+const aged=(inspectEvery,spares,extra={})=>run(initial(),{...params,years:12,temp:40,rh:90,inspectEvery,spares,...extra},'break',2)
+const stale=aged(0,0),checked=aged(2,0),limited=aged(2,2),full=aged(2,6)
+assert.deepEqual([stale.falseReady,stale.exposed,stale.links],[2,4,1])
+assert.deepEqual([checked.falseReady,checked.exposed,checked.checks],[0,4,12])
+assert.deepEqual([limited.swaps,limited.exposed,limited.links,limited.missed],[2,0,0,2])
+assert.deepEqual([full.swaps,full.exposed,full.links,full.service],[4,0,1,70])
+assert.equal(full.spent-stale.spent,full.service)
+assert.equal(aged(2,6,{supply:421,backup:0}).swaps,0)
+assert.equal(aged(0,0,{leak:0,fade:0}).decay,0)
+for(const r of [stale,checked,limited,full,aged(1,20,{years:100}),aged(0,0,{fade:100})]){
+ assert.equal(units(r.eggInitial+r.swapStock-r.eggDraw-r.eggLost-r.eggRemaining-r.retired-r.decay-r.testDraw),0)
+}
+`)
+console.log('Storage, detection, swap budgets and conservation passed')

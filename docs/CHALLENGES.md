@@ -1,5 +1,7 @@
 # Depth Lab • Twelve experiments to replay
 
+**Before suggesting a safeguard** · [Check the contingency register](CONTINGENCIES.md). Find the closest test ID, its outcome and the remaining questions. Try **Long missions** below **Cut a link** for 480 storage cases across five maintenance policies.
+
 [Launch instructions](../README.md#play-depth-lab) · [Animated gallery](DEMOS.md) · [24 planner rows](../depth-lab/comparisons.csv)
 
 Start each row by loading the named challenge. Apply only the listed changes. Values run from the preset to the edited configuration. For compound edits, these are examples of the combined effect. They cannot isolate a single cause.
