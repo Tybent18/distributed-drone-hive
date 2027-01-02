@@ -1,25 +1,25 @@
-challenge,configuration,online_nests,connected_depth,bypasses,delivered_points,unsheltered,energy_spent,build_turns,freight_minutes,recharges,unbuilt
-The fork,Default,4,59,0,22,0,674,41,645,14,0
-The fork,Break N2,2,54,1,12,0,674,41,645,14,0
-First bridge,Default,3,54,0,17,0,475,36,505,9,0
-First bridge,Break N2 without the East egg,1,8,0,7,2,436,32,418,7,0
-Shared airspace,Default,2,54,1,12,0,674,41,645,14,0
-Shared airspace,West on B,3,59,2,17,0,674,41,645,14,0
-Two crews,Default,6,105,0,32,0,1164,64,1128,32,0
-Two crews,One crew,6,105,0,32,0,1164,100,1732,32,0
-Shared collapse,Default,1,8,0,7,4,674,41,645,14,0
-Shared collapse,Radius 3,2,54,1,12,0,674,41,645,14,0
-Independent entrances,Default,4,59,0,24,0,792,36,511,15,0
-Independent entrances,No neighbor help,3,54,0,19,0,792,36,511,15,0
-Reserve endurance,Default,3,59,0,17,0,674,41,645,14,0
-Reserve endurance,One interval with lateral radio,4,59,0,22,0,674,41,645,14,0
-Long passage,Default,3,82,0,17,0,547,40,611,11,0
-Long passage,Three eggs to Shaft,3,82,0,17,0,612,47,784,14,0
-Crowded refuge,Default,2,54,1,12,3,698,40,739,14,0
-Crowded refuge,Standard N2 crew,2,54,1,12,0,674,41,645,14,0
-No reserves,Default,1,8,0,7,4,564,33,473,11,0
-No reserves,Restore all eggs,2,54,1,12,0,674,41,645,14,0
-Two stations lost,Default,1,8,0,7,4,909,59,931,23,0
-Two stations lost,Lose N2 alone,3,82,1,17,0,909,59,931,23,0
-Beyond the temple,Default,6,132,0,42,0,1299,119,2188,40,0
-Beyond the temple,Solar budget 900,5,105,0,32,0,985,87,1491,28,1
+challenge,configuration,online_nests,connected_depth,bypasses,delivered_points,unsheltered,camp_spent,egg_freight,egg_initial,egg_draw,egg_lost,egg_remaining,build_turns,freight_minutes,recharges,unbuilt
+The fork,Default,4,59,0,22,0,593,29,72,0,0,72,41,645,14,0
+The fork,Break N2,2,54,1,12,0,593,29,72,18,0,54,41,645,14,0
+First bridge,Default,3,54,0,17,0,421,17,48,0,0,48,36,505,9,0
+First bridge,Break N2 without the East egg,1,8,0,7,2,409,5,24,8,0,16,32,418,7,0
+Shared airspace,Default,2,54,1,12,0,593,29,72,18,0,54,41,645,14,0
+Shared airspace,West on B,3,59,2,17,0,593,29,72,20,0,52,41,645,14,0
+Two crews,Default,6,105,0,32,0,1025,68,120,0,0,120,64,1128,32,0
+Two crews,One crew,6,105,0,32,0,1025,68,120,0,0,120,100,1732,32,0
+Shared collapse,Default,1,8,0,7,4,593,29,72,0,72,0,41,645,14,0
+Shared collapse,Radius 3,2,54,1,12,0,593,29,72,18,0,54,41,645,14,0
+Independent entrances,Default,4,59,0,24,0,710,26,72,0,0,72,36,511,15,0
+Independent entrances,No neighbor help,3,54,0,19,0,710,26,72,0,0,72,36,511,15,0
+Reserve endurance,Default,3,59,0,17,0,593,29,72,0,0,72,41,645,14,0
+Reserve endurance,One interval with lateral radio,4,59,0,22,0,593,29,72,0,0,72,41,645,14,0
+Long passage,Default,3,82,0,17,0,460,34,72,0,0,72,40,611,11,0
+Long passage,Three eggs to Shaft,3,82,0,17,0,474,48,96,0,0,96,44,684,12,0
+Crowded refuge,Default,2,54,1,12,3,617,30,72,26,0,46,40,739,14,0
+Crowded refuge,Standard N2 crew,2,54,1,12,0,593,29,72,18,0,54,41,645,14,0
+No reserves,Default,1,8,0,7,4,564,0,0,0,0,0,33,473,11,0
+No reserves,Restore all eggs,2,54,1,12,0,593,29,72,18,0,54,41,645,14,0
+Two stations lost,Default,1,8,0,7,4,800,47,96,34,0,62,59,931,23,0
+Two stations lost,Lose N2 alone,3,82,1,17,0,800,47,96,18,0,78,59,931,23,0
+Beyond the temple,Default,6,132,0,42,0,1161,94,120,0,0,120,119,2188,40,0
+Beyond the temple,Solar budget 900,5,105,0,32,0,875,61,96,0,0,96,87,1491,28,1

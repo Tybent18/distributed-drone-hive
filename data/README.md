@@ -1,5 +1,7 @@
 # Drone Hive — Experimental Evidence Catalog
 
+[January 2027 experiments and graphs](../studies/egg_v1/) cover independent emergency power, placement, shared damage, depth and simulated pilot decisions. Eggs have radio contact with nests and no tether power connection.
+
 ## Depth Lab • illustrative browser outputs
 
 [Default challenge CSV](../depth-lab/scenarios.csv) contains twelve rows. [Configuration comparisons](../depth-lab/comparisons.csv) contains 24 rows, two per challenge, including the same twelve defaults. Do not pool the files as independent trials. Use the [reproduction instructions and field definitions](../docs/CHALLENGES.md#reproduce-the-table). The terrain and pilot animations are examples of separate views. Keep these outputs apart from the research runs below.

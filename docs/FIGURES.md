@@ -1,5 +1,7 @@
 # Figures, Plots, and Their Evidence Boundaries
 
+[January 2027 experiments and graphs](../studies/egg_v1/) cover independent emergency power, placement, shared damage, depth and simulated pilot decisions. Eggs have radio contact with nests and no tether power connection.
+
 ## Current visual guide
 
 [Depth Lab animations and 21 design illustrations](DEMOS.md) · [Planner comparisons](CHALLENGES.md) · [Earlier WebGL scenes](CONSOLE_ARCHIVE.md)
@@ -22,7 +24,7 @@ Raw records: [run summary](../data/stage_one_baseline/runs/2026-09-15_relay-poli
 
 **Readout:** Fixed relay maintained 74.17% mean simulated drone survival both nominally and under the selected first-relay failure. Adaptive frontier gave 100% nominal but 0% under that failure. Neither implies actual flight or tests the later egg network.
 
-## Stage Two — diagnostic plots still needed
+## Remaining diagnostic plots for the full Stage Two protocol
 
 Current validated checks: software energy accounting, docking reservation invariants, simplified radio line-of-sight geometry, and seven C0–C6 configurations. **No resource-matched treatment effect is established.** Exported Stage Two ablation rows should not be presented as a ranking of policies.
 
@@ -35,3 +37,13 @@ Next *scientifically useful* plots after matched arms and held-out seeds:
 5. **Cost/resilience Pareto frontier** normalized for nests, eggs, payloads and charging equipment.
 
 Figures derived from scripted WebGL scenes belong in the [demo gallery](DEMOS.md), not numerical research results.
+
+## January 2027 simulation figures
+
+![Radio connectivity by egg location](../studies/egg_v1/placement.png)
+
+![Route losses under independent and shared damage](../studies/egg_v1/stress.png)
+
+![Planner spending and synthetic pilot outcomes](../studies/egg_v1/operations.png)
+
+[Read assumptions, denominators and confidence intervals](../studies/egg_v1/README.md).

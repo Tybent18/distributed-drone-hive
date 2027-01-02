@@ -4,7 +4,7 @@ const sites=[
  ['East vault',54,505,2],['West gallery',59,177,1],['Shaft',82,371,2],
  ['Sunken temple',105,560,3],['Lower arch',105,238,1],['Flood line',132,385,4],['Camp B',0,690,0],['Portal B',16,634,0]
 ].map(([name,d,x,rock],i)=>({name,d,x,rock,y:78+4.22*d,i}))
-const params={reserve:20,cool:3,rate:1.5,mode:0,supply:840,backup:170,parts:76,eff:82,range:44,pack:75,load:5,haul:2.4,kit:5,parallel:1,teams:2,spacing:7,hazard:17,overlap:17,sharing:1,assist:0,tie:0,windows:1,priority:0}
+const params={eggReserve:24,reserve:20,cool:3,rate:1.5,mode:0,supply:840,backup:170,parts:76,eff:82,range:44,pack:75,load:5,haul:2.4,kit:5,parallel:1,teams:2,spacing:7,hazard:17,overlap:17,sharing:1,assist:0,tie:0,windows:1,priority:0}
 const names=['Relay','Retriever','Scout','Mapper','Imaging','Environment']
 const jobs=['Survey','Power depot','Radio post','Repair bay']
 const isRoot=i=>i===0||i===9
@@ -52,10 +52,12 @@ function run(plan,p,fault,hit,base=false){
   const chain=route(n,plan).map(a=>base?station(a.id,a.parent):a)
   const count=crew.reduce((a,b)=>a+b,0)+(isHQ(id)?2:0)
   const pods=podPositions(sites[parent],sites[id],egg?n.pods:0)
+  // Precharged inventory. No electrical path between a nest and an egg.
+  for(const pod of pods)Object.assign(pod,{remaining:p.eggReserve,charge:0,radio:0})
   const kit=p.kit+(job===1?3:job?1:0),material=kit+count+2*pods.length
   let why='',trips=0,cost=0
   const limit=Math.min(radius(n),isRoot(parent)?p.range:radius(origin))-sites[id].rock*2
-  const demand=8+count*3+sites[id].rock*2+24*pods.length+p.pack*(job===1?2:1)
+  const demand=8+count*3+sites[id].rock*2+p.pack*(job===1?2:1)
   const feed=demand/Math.pow(p.eff/100,chain.length)
   const packs=Math.ceil(demand/p.pack),delivery=packs*chain.reduce((a,l)=>a+length(l.parent,l.id)*p.haul/10,0)
   const carried=p.mode===2||(p.mode===0&&feed>demand+delivery)
@@ -64,10 +66,14 @@ function run(plan,p,fault,hit,base=false){
    const prev=states[leg.parent],haul=isRoot(leg.parent)?1:prev.crew[1]*(prev.job===3?2:1)
    if(!haul)why='No Retriever at '+sites[leg.parent].name+' for onward delivery.'
    trips+=loads+(carried?packs:0)
-   cost+=loads*length(leg.parent,leg.id)*p.haul/10
+   cost+=(loads-pods.length)*length(leg.parent,leg.id)*p.haul/10
    return {from:leg.parent,turns:Math.ceil((loads+(carried?packs:0))/Math.max(1,haul))}
   })
-  cost=Math.ceil(cost+(carried?demand+delivery:feed))
+  // Each egg crosses the upstream legs and only its fraction of the final leg.
+  const haul=pods.length*(chain.reduce((v,l)=>v+length(l.parent,l.id),0)-dist/2)*p.haul/10
+  const core=cost+(carried?demand+delivery:feed)
+  cost=Math.ceil(core+haul)
+  const eggFreight=cost-Math.ceil(core)
   const close=rows.find(q=>q.ok&&q.pods.some(a=>pods.some(b=>distance(a,b)<p.spacing)))
   if(!origin.ok)why='Parent station not built.'
   else if(dist>limit)why='Radio gap '+dist.toFixed(1)+' exceeds local reach '+limit+'.'
@@ -76,7 +82,7 @@ function run(plan,p,fault,hit,base=false){
   else if(close)why='Egg too close to the '+sites[close.id].name+' route. Change spacing or parent.'
   else if(camp.parts<material)why='Requires '+material+' parts. This camp has '+camp.parts+'.'
   else if(camp.energy<cost)why='Requires '+cost+' energy. This camp has '+camp.energy+'.'
-  const r={kit,packs:carried?packs:0,id,count,dist,limit,trips,cost,material,why,ok:!why,carried,radio:false,power:false,egg,job,crew,depth,parent,channel,pods,root:origin.root,stages,finish:0}
+  const r={eggFreight,kit,packs:carried?packs:0,id,count,dist,limit,trips,cost,material,why,ok:!why,carried,radio:false,power:false,egg,job,crew,depth,parent,channel,pods,root:origin.root,stages,finish:0}
   states[id]=r;rows.push(r)
   if(why)continue
   camp.energy-=cost;camp.parts-=material;deepest=Math.max(deepest,depth);eggs+=pods.length
@@ -110,8 +116,9 @@ function run(plan,p,fault,hit,base=false){
   r.saved=0
   for(const other of built){
    let pad=other.id===r.id?other.pods.at(-1):other.parent===r.id?other.pods[0]:null
-   if(!pad||pad.lost||p.pack<24)continue
-   const take=Math.min(pad.free,r.count-r.saved)
+   if(!pad||pad.lost||pad.remaining<4)continue
+   const take=Math.min(pad.free,r.count-r.saved,Math.floor(pad.remaining/4))
+   pad.charge+=4*take;pad.remaining-=4*take
    pad.free-=take;r.saved+=take
   }
   refuge+=r.saved;exposed+=r.count-r.saved
@@ -137,10 +144,13 @@ function run(plan,p,fault,hit,base=false){
    if(!prev.egg||!r.egg){r.block='Missing egg on one side';continue}
    if([...prev.pods,...r.pods].some(a=>a.lost)){r.block='Egg unavailable';continue}
    const gap=distance(prev.pods.at(-1),r.pods[0])
-   if(gap>p.range-sites[r.id].rock*2||p.pack<24){r.block=p.pack<24?'Egg reserve too low':'Eggs out of range';continue}
+   if(gap>p.range-sites[r.id].rock*2){r.block='Eggs out of range';continue}
+   const path=[...prev.pods,...r.pods]
+   if(path.some(pod=>pod.remaining<p.windows)){r.block='Egg reserve too low';continue}
    const collision=served.find(a=>a.channel===r.channel&&distance(a.pods[0],r.pods[0])<=p.overlap)
    if(served.length>=(p.sharing===0?1:2)){r.block='Shared egg at capacity';continue}
    if(collision&&p.sharing!==2){r.block='Overlapping channel with '+sites[collision.id].name;continue}
+   for(const pod of path){pod.remaining-=p.windows;pod.radio+=p.windows}
    served.push(r);r.bypass=prev.parent
   }
   if(served.length>1&&p.sharing===2)for(const r of served)r.slotted=true
@@ -173,7 +183,12 @@ function run(plan,p,fault,hit,base=false){
  const energy=camps.reduce((a,id)=>a+states[id].energy,0),parts=camps.reduce((a,id)=>a+states[id].parts,0)
  const spent=(p.supply+p.backup)*camps.length-energy
  const flights=dispatch(rows,states,p)
- return {flights,minutes:flights.end,stops:flights.stops,rows,states,deepest,live,spent,energy,parts,time,data,buffer,links,eggs,online,refuge,exposed,warnings,ties,dual}
+ const stock=built.flatMap(a=>a.pods)
+ const eggFreight=built.reduce((v,a)=>v+a.eggFreight,0)
+ const eggDraw=stock.reduce((v,a)=>v+a.charge+a.radio,0)
+ const eggLost=stock.reduce((v,a)=>v+(a.lost?a.remaining:0),0)
+ const eggInitial=stock.length*p.eggReserve
+ return {eggFreight,eggInitial,eggDraw,eggLost,eggRemaining:eggInitial-eggDraw-eggLost,flights,minutes:flights.end,stops:flights.stops,rows,states,deepest,live,spent,energy,parts,time,data,buffer,links,eggs,online,refuge,exposed,warnings,ties,dual}
 }
 
 // Detailed playback clock in assumed minutes. The coarse turn model remains a separate comparator.

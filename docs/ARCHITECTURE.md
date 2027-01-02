@@ -27,7 +27,7 @@ The network is a **web of independent Node 0-rooted colony systems**, never mere
 
 1. **Construction graph:** parent stations transport equipment and commission children, with arbitrary branching at each depth.
 2. **Communication mesh:** geometric radio links, permitted cross-colony assistance, active micro-nest egg bridging and temporary routing after failures.
-3. **Energy graph:** finite solar/backup supply, modules, storage and estimated lossy parent-to-child delivery. Communicating does not imply energy transfer.
+3. **Energy graph:** finite solar/backup supply, modules, storage and estimated lossy parent-to-child delivery. Eggs have no power link to nests. They carry precharged reserves for emergency drone charging and their own radios. [Accounting and tests](../studies/egg_v1/).
 
 ## Hybrid modular nest
 A foldable chassis carries interchangeable **energy, communications, local computing, docking, data storage, and contingency** modules. Commissioning requires stable placement, viable power and radios, checked docking and human-approved deployment. The human-accessible N0–N1 route has no egg. Expansion routes normally stage one midpoint egg. Depth Lab allows zero to three spaced eggs per expansion route. Physical limits (mass, actuator capabilities, route feasibility) remain research questions.

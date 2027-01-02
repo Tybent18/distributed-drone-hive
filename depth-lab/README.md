@@ -1,5 +1,17 @@
 # Depth Lab • Player and experiment guide
 
+## Read the energy comparison
+
+Eggs communicate with nests by radio. They arrive precharged and never receive power from the nest tether. A stationary egg can spend its own reserve on emergency wireless charging and relay service. Both models idealize standby draw as zero. Precharging still requires an external source. The experiments exclude that source from camp spending.
+
+Depth Lab assigns 24 independent units per egg by default, four per sheltered drone and one per egg per reserved bypass interval. Radio reservations can consume charge even if onward forwarding fails. Destroyed stock is recorded separately. The terrain view illustrates paths while the planner accounts for reserves. Python ColonyWeb uses a different scale of 45 units per egg, 0.10 per active tick and 80% credit for local charging. Neither scale represents measured watt-hours.
+
+In Long passage, adding a third Shaft egg leaves connected depth at 82. Camp spending rises from 460 to 474. The entire difference comes from egg freight rising from 34 to 48 while other costs stay at 426. Precharged stock increases from 72 to 96, and standby use stays zero. The old 547 and 612 totals included an erroneous nest charge and an extra battery trip. The corrected planner hauls each egg over prior legs and only its share of the final leg.
+
+In No reserves, restoring three eggs raises camp spending from 564 to 593 for delivery. After N2 fails, four drones gain shelter and one bypass works. The eggs spend 16 units on emergency charging and two on radio, leaving 54 of their original 72. No energy returns to or comes from the tether.
+
+[See the experiments](../studies/egg_v1/).
+
 ![Depth Lab and the current colony designs](../assets/depth-lab/cover.png)
 
 [Watch the six demos](../docs/DEMOS.md) · [Compare all 12 setups](../docs/CHALLENGES.md) · [Inspect the fleet and parts](../docs/DEMOS.md#hardware-gallery)

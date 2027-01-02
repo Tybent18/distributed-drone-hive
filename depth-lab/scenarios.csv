@@ -1,13 +1,13 @@
-scenario,fault,online_nests,connected_depth,bypasses,delivered_points,energy_spent,build_turns,freight_minutes,recharges,flight_blocked
-The fork,normal,4,59,0,22,674,41,645,14,0
-First bridge,normal,3,54,0,17,475,36,505,9,0
-Shared airspace,break,2,54,1,12,674,41,645,14,0
-Two crews,normal,6,105,0,32,1164,64,1128,32,0
-Shared collapse,zone,1,8,0,7,674,41,645,14,0
-Independent entrances,signal,4,59,0,24,792,36,511,15,0
-Reserve endurance,cut,3,59,0,17,674,41,645,14,0
-Long passage,normal,3,82,0,17,547,40,611,11,0
-Crowded refuge,break,2,54,1,12,698,40,739,14,0
-No reserves,break,1,8,0,7,564,33,473,11,0
-Two stations lost,cascade,1,8,0,7,909,59,931,23,0
-Beyond the temple,normal,6,132,0,42,1299,119,2188,40,0
+scenario,fault,online_nests,connected_depth,bypasses,delivered_points,camp_spent,egg_freight,egg_initial,egg_draw,egg_lost,egg_remaining,build_turns,freight_minutes,recharges,flight_blocked
+The fork,normal,4,59,0,22,593,29,72,0,0,72,41,645,14,0
+First bridge,normal,3,54,0,17,421,17,48,0,0,48,36,505,9,0
+Shared airspace,break,2,54,1,12,593,29,72,18,0,54,41,645,14,0
+Two crews,normal,6,105,0,32,1025,68,120,0,0,120,64,1128,32,0
+Shared collapse,zone,1,8,0,7,593,29,72,0,72,0,41,645,14,0
+Independent entrances,signal,4,59,0,24,710,26,72,0,0,72,36,511,15,0
+Reserve endurance,cut,3,59,0,17,593,29,72,0,0,72,41,645,14,0
+Long passage,normal,3,82,0,17,460,34,72,0,0,72,40,611,11,0
+Crowded refuge,break,2,54,1,12,617,30,72,26,0,46,40,739,14,0
+No reserves,break,1,8,0,7,564,0,0,0,0,0,33,473,11,0
+Two stations lost,cascade,1,8,0,7,800,47,96,34,0,62,59,931,23,0
+Beyond the temple,normal,6,132,0,42,1161,94,120,0,0,120,119,2188,40,0

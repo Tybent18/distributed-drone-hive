@@ -6,6 +6,10 @@
 
 [Demo gallery](docs/DEMOS.md) · [Player guide](depth-lab/README.md) · [Compare all 12 challenges](docs/CHALLENGES.md) · [Research index](docs/INDEX.md)
 
+**January 2027** · [Independent egg experiments and graphs](studies/egg_v1/) · [Updated paper](papers/Drone_Hive_Formal_Research_Paper.pdf)
+
+Eggs exchange data with nests and draw emergency power from their own batteries. Try Long passage and compare freight with reserve use.
+
 ## Play Depth Lab
 
 [Download the repository](https://github.com/Tybent18/distributed-drone-hive/archive/refs/heads/main.zip), extract it and open **`depth-lab/dist/index.html`** in a browser. No build or account required. GitHub displays HTML as source. To serve the game locally, run the following command from the project root, then open [localhost](http://127.0.0.1:8000/).
@@ -81,6 +85,7 @@ The **Parts hangar** contains nine drone designs and twelve station, refuge and 
 | **Stage Two — Python engineering** | [39 tests passing on 3.10 and 3.12](https://github.com/Tybent18/distributed-drone-hive/actions/runs/38653201008) | Tested simulator invariants: docking, abstract energy bookkeeping, simplified radio geometry and synthetic provenance |
 | **Stage Two — diagnostic fault matrix** | 10 seeds × 7 scenarios × 3 phases = **210 metric rows** | Debugging and engineering validation, **not** survival estimates |
 | **Stage Two — C0–C6 exploratory ablation** | 10 seeds × 7 arms × 3 scenarios = **210 metric rows** | Configuration mechanism checks; **not resource-matched** and not a valid policy-effect ranking |
+| [Independent reserves](studies/egg_v1/) | 5,632 Python runs, 1,536 planner runs and 4,096 simulated requests | Placement, shared damage, connected depth and decision rules |
 | **Physical flight/field sensing** | **Not performed** | No hardware feasibility, aerial safety or site access claims |
 
 [Read the initial Stage Two results](docs/STAGE_TWO_INITIAL_TEST_RESULTS.md) · [Study protocol](docs/STAGE_TWO_EXPERIMENT_PROTOCOL.md) · [Full evidence catalog](data/README.md)

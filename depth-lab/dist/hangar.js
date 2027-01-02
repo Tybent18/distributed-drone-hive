@@ -13,7 +13,7 @@ const fleet=[
  ['Power depot','Double battery','Holds an additional local energy pack for supply interruptions.','#b4f575'],
  ['Radio post','Relay mast','Extends the reach of the permanent link.','#69ccff'],
  ['Repair bay','Service arms','Doubles modeled freight throughput with paired load racks.','#ff955b'],
- ['Emergency egg','Twin refuge pads','Stationary relay with two emergency places. Never promoted to a permanent nest.','#d3a6ff'],
+ ['Emergency egg','Twin refuge pads','Stationary relay with two emergency wireless charging places and its own stored energy. Never promoted to a permanent nest.','#d3a6ff'],
  ['Foundation','Leveling feet','Supports assembly on a selected site.','#97c6dc'],
  ['Frame','Folding truss','Locks into the base to support the upper deck.','#70ccef'],
  ['Battery pack','Power cassette','Delivers stored energy to a station.','#baf77b'],

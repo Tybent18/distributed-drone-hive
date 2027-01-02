@@ -5,7 +5,7 @@ from html import escape
 import re
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, LongTable, TableStyle
+from reportlab.platypus import Image, KeepTogether, SimpleDocTemplate, Paragraph, Spacer, LongTable, TableStyle
 
 root=Path(__file__).resolve().parent
 text=(root/'DRONE_HIVE_RESEARCH_MANUSCRIPT.md').read_text(encoding='utf-8')
@@ -13,8 +13,8 @@ blue=colors.HexColor('#17344b')
 ss=getSampleStyleSheet()
 st={
  'title':ParagraphStyle('ManuscriptTitle',parent=ss['Title'],fontName='Helvetica-Bold',fontSize=18,leading=22,textColor=blue,spaceAfter=16),
- 'h2':ParagraphStyle('PaperH2',parent=ss['Heading2'],fontSize=12,leading=16,textColor=blue,spaceBefore=13,spaceAfter=7),
- 'h3':ParagraphStyle('PaperH3',parent=ss['Heading3'],fontSize=10,leading=13,textColor=blue,spaceBefore=10,spaceAfter=5),
+ 'h2':ParagraphStyle('PaperH2',keepWithNext=True,parent=ss['Heading2'],fontSize=12,leading=16,textColor=blue,spaceBefore=13,spaceAfter=7),
+ 'h3':ParagraphStyle('PaperH3',keepWithNext=True,parent=ss['Heading3'],fontSize=10,leading=13,textColor=blue,spaceBefore=10,spaceAfter=5),
  'body':ParagraphStyle('PaperBody',parent=ss['BodyText'],fontSize=9,leading=13,spaceAfter=8),
  'bullet':ParagraphStyle('PaperBullet',parent=ss['BodyText'],fontSize=8.8,leading=12,leftIndent=14,firstLineIndent=-8,spaceAfter=4),
  'cell':ParagraphStyle('PaperCell',parent=ss['BodyText'],fontSize=7.5,leading=10),
@@ -43,7 +43,11 @@ while i<len(lines):
    t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#DDEBF3')),('GRID',(0,0),(-1,-1),.3,colors.HexColor('#D0DFE8')),('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5)]))
    story.append(t);story.append(Spacer(1,9))
   continue
- if line.startswith('# '):story.append(Paragraph(formatted(line[2:]),st['title']))
+ figure=re.fullmatch(r'!\[(.*?)\]\((.*?)\)',line)
+ if figure:
+  image=Image(str(root/figure[2]),width=480,height=196)
+  story.append(KeepTogether([image,Paragraph(formatted(figure[1]),st['body'])]))
+ elif line.startswith('# '):story.append(Paragraph(formatted(line[2:]),st['title']))
  elif line.startswith('## '):story.append(Paragraph(formatted(line[3:]),st['h2']))
  elif line.startswith('### '):story.append(Paragraph(formatted(line[4:]),st['h3']))
  elif line.startswith('- '):story.append(Paragraph('&#8226; '+formatted(line[2:]),st['bullet']))

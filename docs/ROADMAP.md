@@ -1,5 +1,7 @@
 # Drone Hive — Research Roadmap
 
+[January 2027 experiments and graphs](../studies/egg_v1/) cover independent emergency power, placement, shared damage, depth and simulated pilot decisions. Eggs have radio contact with nests and no tether power connection.
+
 ## Playable prototype
 
 - [x] [Depth Lab](../depth-lab/README.md) with three site layouts, movable hardware, 21 component illustrations and portrait/landscape controls.

@@ -1,5 +1,7 @@
 # Drone Hive — Research and Documentation Index
 
+[January 2027 experiments and graphs](../studies/egg_v1/) cover independent emergency power, placement, shared damage, depth and simulated pilot decisions. Eggs have radio contact with nests and no tether power connection.
+
 ## Start with the playable game
 
 [Open Depth Lab locally](../README.md#play-depth-lab) · [Current demos](DEMOS.md) · [All challenges](CHALLENGES.md) · [Player guide](../depth-lab/README.md)

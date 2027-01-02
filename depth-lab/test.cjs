@@ -96,3 +96,33 @@ for(let i=0;i<cases.length;i++){
 }
 console.log('Flight, handoff, reserve, docking and charging tests passed')
 `)
+eval(['engine','play'].map(k=>require('node:fs').readFileSync('dist/'+k+'.js','utf8')).join('\n')+`
+let plan,p,fault,hit,selected
+function refresh(){}
+function save(){}
+preset(7)
+for(const count of [2,3]){
+ plan[2].pods=count
+ const r=run(plan,p,fault,hit)
+ assert.equal(r.spent,count===2?460:474)
+ assert.equal(r.spent-r.eggFreight,426)
+ assert.equal(r.eggDraw,0)
+ assert.equal(r.eggInitial,24*(1+count))
+}
+for(const mode of [0,1,2]){
+ const calc=(eggReserve,fault='break',pack=75)=>run(initial(),{...params,mode,pack,eggReserve,supply:3000},fault,2)
+ const a=calc(24),b=calc(0)
+ assert.equal(a.spent,b.spent)
+ assert.equal(calc(24,'break',16).refuge,4)
+ assert.equal(a.links,1)
+ assert.equal(b.links,0)
+ assert.equal(b.refuge,0)
+ assert.equal(a.eggDraw,18)
+ for(const r of [a,b,calc(24,'egg'),calc(24,'normal')]){
+  const pods=r.rows.flatMap(t=>t.ok?t.pods:[])
+  assert(pods.every(t=>t.remaining>=0))
+  assert.equal(r.eggRemaining,pods.reduce((v,t)=>v+(t.lost?0:t.remaining),0))
+ }
+}
+`)
+console.log('Egg isolation and freight passed')

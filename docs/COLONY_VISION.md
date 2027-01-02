@@ -1,5 +1,7 @@
 # Drone Hive — Founding Mission and Confirmed Colony Design
 
+[January 2027 experiments and graphs](../studies/egg_v1/) cover independent emergency power, placement, shared damage, depth and simulated pilot decisions. Eggs have radio contact with nests and no tether power connection.
+
 [Current designs](DEMOS.md#hardware-gallery) · [Test the colony](CHALLENGES.md)
 
 ## Why bees?

@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - 'papers/**'
+      - 'studies/egg_v1/*.png'
       - '.github/workflows/papers.yml'
   push:
     branches: [main]
     paths:
       - 'papers/**'
+      - 'studies/egg_v1/*.png'
       - '.github/workflows/papers.yml'
   workflow_dispatch:
 
@@ -32,6 +34,7 @@ jobs:
           import pypandoc
           pypandoc.convert_file(
               'papers/DRONE_HIVE_RESEARCH_MANUSCRIPT.md', 'docx',
+              extra_args=['--resource-path=papers'],
               outputfile='papers/Drone_Hive_Formal_Research_Paper.docx')
           print('Rendered editable paper DOCX')
           PY

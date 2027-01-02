@@ -13,9 +13,9 @@ Start each row by loading the named challenge. Apply only the listed changes. Va
 | Shared collapse | Reduce collapse radius from 17 to 3 | One bypass survives. The unsheltered count drops from four to zero. |
 | Independent entrances | Disable neighbor assistance | Online nests fall from four to three. Neighbor assistance only forwards data. |
 | Reserve endurance | Set the outage to one interval and enable lateral radio | The fourth nest reports again. Compare each change separately to distinguish power from connectivity. |
-| Long passage | Stage three eggs on the Shaft link | Connected depth stays 82. Energy spent rises from 547 to 612. |
+| Long passage | Stage three eggs on the Shaft link | Connected depth stays 82. Camp spending rises from 460 to 474 for freight alone. Standby draw stays zero. |
 | Crowded refuge | Restore N2 to one Relay, one Retriever, one Scout and one Mapper | Three drones without shelter become zero. |
-| No reserves | Restore one egg to every expansion link | One bypass returns and four shelter deficits disappear. Energy rises from 564 to 674. |
+| No reserves | Restore one egg to every expansion link | One bypass returns and four shelter deficits disappear. Freight adds 29 camp units (564 to 593). Emergency response uses 18 independent egg units. |
 | Two stations lost | Switch the fault to Nest destroyed at N2 | The cascade becomes one failure. Depth rises from 8 to 82. |
 | Beyond the temple | Lower solar budget to 900 | One planned nest cannot be built. Connected depth falls from 132 to 105. |
 

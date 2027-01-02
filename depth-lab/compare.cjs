@@ -22,7 +22,7 @@ const alternatives=[
 ]
 const snapshot=()=>{
  const r=run(plan,p,fault,hit)
- return [r.online,r.live,r.links,r.data,r.exposed,r.spent,r.time,r.minutes,r.stops,r.rows.filter(a=>!a.ok).length]
+ return [r.online,r.live,r.links,r.data,r.exposed,r.spent,r.eggFreight,r.eggInitial,r.eggDraw,r.eggLost,r.eggRemaining,r.time,r.minutes,r.stops,r.rows.filter(a=>!a.ok).length]
 }
 cases.flatMap(([title],i)=>{
  preset(i)
@@ -31,5 +31,5 @@ cases.flatMap(([title],i)=>{
  return [a,[title,alternatives[i][0],...snapshot()]]
 })
 `)
-console.log('challenge,configuration,online_nests,connected_depth,bypasses,delivered_points,unsheltered,energy_spent,build_turns,freight_minutes,recharges,unbuilt')
+console.log('challenge,configuration,online_nests,connected_depth,bypasses,delivered_points,unsheltered,camp_spent,egg_freight,egg_initial,egg_draw,egg_lost,egg_remaining,build_turns,freight_minutes,recharges,unbuilt')
 for(const row of pairs) console.log(row.join(','))
